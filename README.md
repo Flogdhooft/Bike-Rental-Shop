@@ -8,6 +8,7 @@ Interactive Bash script managing bike rentals, returns, and customer records aga
 | :--- | :--- |
 | `bike-shop.sh` | Interactive CLI script (`MAIN_MENU`, `RENT_MENU`, `RETURN_MENU`, `EXIT`) executing `SELECT`, `INSERT`, and `UPDATE` queries via `psql`. |
 | `bikes.sql` | PostgreSQL dump generated with `pg_dump` containing the schema (`bikes`, `customers`, `rentals`) and seed data for the `bikes` database. |
+| `.gitattributes` | Enforces `LF` line endings for `.sh` scripts across platforms. |
 
 ## Prerequisites
 
