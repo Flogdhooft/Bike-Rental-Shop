@@ -10,6 +10,23 @@ Interactive Bash script managing bike rentals, returns, and customer records aga
 | `bikes.sql` | PostgreSQL dump generated with `pg_dump` containing the schema (`bikes`, `customers`, `rentals`) and seed data for the `bikes` database. |
 | `.gitattributes` | Enforces `LF` line endings for `.sh` scripts across platforms. |
 
+## Database Structure Example
+
+```
+bikes=> \d bikes
+                                      Table "public.bikes"
+  Column   |         Type          | Collation | Nullable |                Default
+-----------+-----------------------+-----------+----------+----------------------------------------
+ bike_id   | integer               |           | not null | nextval('bikes_bike_id_seq'::regclass)
+ type      | character varying(50) |           | not null |
+ size      | integer               |           | not null |
+ available | boolean               |           | not null | true
+Indexes:
+    "bikes_pkey" PRIMARY KEY, btree (bike_id)
+Referenced by:
+    TABLE "rentals" CONSTRAINT "rentals_bike_id_fkey" FOREIGN KEY (bike_id) REFERENCES bikes(bike_id)
+```
+
 ## Prerequisites
 
 - **PostgreSQL** (`psql` and `pg_dump`) installed and running.
